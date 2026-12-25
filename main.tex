@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper, top=2.0cm, bottom=1.8cm, left=2.54cm, right=2.54cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{fontspec}
+\usepackage[bidi=basic, provide=*]{babel}
+
+\babelprovide[main, import]{hebrew}
+\babelprovide[import]{english}
+
+\babelfont{rm}[
+  Path=./fonts/,
+  UprightFont=DavidLibre-Regular.ttf,
+  BoldFont=DavidLibre-Bold.ttf
+]{David Libre}
+\babelfont[hebrew]{rm}[
+  Script=Hebrew,
+  Path=./fonts/,
+  UprightFont=DavidLibre-Regular.ttf,
+  BoldFont=DavidLibre-Bold.ttf
+]{David Libre}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+
+% צבעי הקופסאות מהמסמך המקורי
+\definecolor{deforange}{RGB}{246,178,107}
+\definecolor{thmblue}{RGB}{164,194,244}
+
+% תבנית לקופסת הגדרה/משפט ממורכזת (בלי להזיז את הקופסאות) עם הערת עמוד בשוליים הימניים בלבד
+\newcommand{\geobox}[3]{%
+  \par\vspace{5pt}\noindent
+  \begin{tikzpicture}[baseline=(box.center)]
+    \node[
+      rectangle,
+      draw=black,
+      line width=0.9pt,
+      fill=#1,
+      inner xsep=8pt,
+      inner ysep=5.5pt
+    ] (box) {\begin{minipage}{\dimexpr\textwidth-17.8pt\relax}#3\end{minipage}};
+    \begin{pgfinterruptboundingbox}
+      \node[
+        anchor=east,
+        align=center,
+        text width=1.9cm,
+        font=\footnotesize\color{black!75},
+        inner sep=2pt
+      ] at ([xshift=-8pt]box.west) {#2};
+    \end{pgfinterruptboundingbox}
+  \end{tikzpicture}\par\vspace{5pt}%
+}
+
+\newcommand{\defbox}[2]{\geobox{deforange}{#1}{#2}}
+\newcommand{\thmbox}[2]{\geobox{thmblue}{#1}{#2}}
+
+\newcommand{\arc}[1]{\overset{\frown}{#1}}
+\newcommand{\secHeading}[1]{%
+  \par\vspace{10pt}%
+  \underline{#1}%
+  \par\vspace{4pt}%
+}
+
+\begin{document}
+
+% ==================== עמוד 1 ====================
+\textbf{\large סיכום משפטים+הגדרות בגיאומטריה}
+
+\vspace{6pt}
+כתום - הגדרה. כחול - משפט.\\
+שימו לב: בחלק מהמשפטים יש שני חלקים: כיוון ראשון וכיוון שני. במבחן אין צורך להעתיק את שני הכיוונים, רק את הכיוון הרלוונטי.\\
+למשל, לא צריך להעתיק "במעגל, זוויות מרכזיות שוות נשענות על קשתות שוות, ולהיפך: על קשתות שוות נשענות זווית מרכזיות שוות" - אלא רק "על קשתות שוות נשענות זווית מרכזיות שוות".
+
+\secHeading{מושגי יסוד}
+
+\defbox{ע"מ \foreignlanguage{english}{591}}{%
+הגדרה: אוסף כל הנקודות הנמצאות במרחק קבוע מנקודה קבוע נקרא \textbf{מעגל}.\\
+הנקודה הקבועה היא \textbf{מרכז המעגל}.}
+
+\defbox{ע"מ \foreignlanguage{english}{591}}{%
+הגדרה: קטע המחבר את מרכז המעגל עם נקודה על המעגל נקרא \textbf{רדיוס}.}
+
+\defbox{ע"מ \foreignlanguage{english}{591}}{%
+הגדרה: קטע המחבר שתי נקודות על המעגל נקרא \textbf{מיתר}.}
+
+\defbox{ע"מ \foreignlanguage{english}{591}}{%
+הגדרה: מיתר העובר דרך מרכז המעגל נקרא \textbf{קוטר} (הקוטר שווה לפעמיים הרדיוס)}
+
+\defbox{ע"מ \foreignlanguage{english}{591--592}}{%
+הגדרה: חלק המעגל המוגבל על ידי שתי נקודות הנמצאות על המעגל נקרא \textbf{קשת}.\\
+נסמן את הקשת שקצותיה הן הנקודות $A,B$ ב-$\arc{AB}$. לכל קשת כמובן, מתאים מיתר היוצא מ-$A$ ל-$B$.}
+
+\secHeading{זווית מרכזית}
+
+\defbox{ע"מ \foreignlanguage{english}{595}}{%
+הגדרה: זווית שקדקודה נמצא במרכז המעגל ושוקיה הם רדיוסים במעגל נקראת \textbf{זווית מרכזית}.}
+
+\defbox{ע"מ \foreignlanguage{english}{595}}{%
+הגדרה: אם שוקיה של זווית מרכזית מגיעים לנקודות $A,B$ על המעגל, נאמר שהזווית נשענת על המיתר $AB$ ונשענת על הקשת $\arc{AB}$}
+
+\defbox{ע"מ \foreignlanguage{english}{596}}{%
+הגדרה: \textbf{גודל של קשת במעלות} הוא גודל הזווית המרכזית הנשענת על אותה קשת.}
+
+\thmbox{ע"מ \foreignlanguage{english}{597}}{%
+משפט: במעגל, זוויות מרכזיות שוות נשענות על קשתות שוות, ולהיפך: על קשתות שוות נשענות זווית מרכזיות שוות}
+
+\thmbox{ע"מ \foreignlanguage{english}{597}}{%
+משפט: במעגל, זוויות מרכזיות שוות נשענות על מיתרים שווים, ולהיפך: על מיתרים שווים נשענות זווית מרכזיות שוות}
+
+\thmbox{ע"מ \foreignlanguage{english}{597}}{%
+משפט: במעגל, למיתרים שווים מתאימות קשתות שוות, ולהיפך: על קשתות שוות נשענים מיתרים שווים}
+
+% ==================== עמוד 2 ====================
+\newpage
+
+\thmbox{ע"מ \foreignlanguage{english}{597}}{%
+משפט: לזווית מרכזיות שונות מתאימות קשתות שונות, כך שלזווית המרכזית הגדולה מבין השתיים מתאימה הקשת הגדולה מבין השתיים, ולהיפך.}
+
+\secHeading{מרחק בין מיתר למרכז המעגל}
+
+\textbf{תזכורת חשובה:}\\
+אנך אמצעי: ישר המאונך לקטע ומחלק אותו לשני קטעים שווים.\\
+המרחק של נקודה מישר הוא אורך האנך המורד מהנקודה אל הישר. ולכן, המרחק של מיתר ממרכז המעגל הוא אורך האנך המורד ממרכז המעגל אל המיתר.
+
+\vspace{4pt}
+
+\thmbox{ע"מ \foreignlanguage{english}{600}}{%
+משפט: אנך ממרכז המעגל למיתר במעגל, חוצה את המיתר, חוצה את הזווית המרכזית הנשענת על המיתר, וחוצה את הקשת המתאימה למיתר.}
+
+\thmbox{ע"מ \foreignlanguage{english}{600}}{%
+משפט: קטע המחבר את מרכז המעגל עם אמצע מיתר - מאונך למיתר.}
+
+\thmbox{ע"מ \foreignlanguage{english}{600}}{%
+משפט: קטע ממרכז המעגל החוצה זווית מרכזית - חוצה את המיתר שעליו נשענת הזווית ומאונך לו.}
+
+\thmbox{ע"מ \foreignlanguage{english}{600}}{%
+משפט: אנך אמצעי למיתר במעגל עובר דרך מרכז המעגל.}
+
+\thmbox{ע"מ \foreignlanguage{english}{604}}{%
+משפט: מיתרים שווים במעגל נמצאים במרחקים שווים ממרכז המעגל.}
+
+\thmbox{ע"מ \foreignlanguage{english}{604}}{%
+משפט: מיתרים במעגל הנמצאים במרחקים שווים ממרכז המעגל, שווים זה לזה.}
+
+\thmbox{ע"מ \foreignlanguage{english}{606}}{%
+משפט: שני מיתרים במעגל שאינם שווים זה לזה, נמצאים במרחקים שונים ממרכז המעגל, כך שהמיתר הגדול מבין השניים קרוב יותר למרכז המעגל.}
+
+\thmbox{ע"מ \foreignlanguage{english}{606}}{%
+משפט: שני מיתרים שנמצאים במרחקים שונים ממרכז המעגל אינם שווים זה לזה. המיתר הקרוב יותר למרכז הוא המיתר הגדול מבין השניים.}
+
+\secHeading{זווית היקפית}
+
+\defbox{ע"מ \foreignlanguage{english}{608}}{%
+הגדרה: זווית שקודקודה נמצא על המעגל ושוקיה הם שני מיתרים במעגל נקראת \textbf{זווית היקפית}.}
+
+\thmbox{ע"מ \foreignlanguage{english}{608}}{%
+משפט: זווית היקפית במעגל שווה למחצית הזווית המרכזית הנשענת על אותה קשת.}
+
+\vspace{4pt}
+מסקנה חשובה מהמשפט הזה: זווית היקפית שווה למחצית הקשת שעליה היא נשענת.
+
+% ==================== עמוד 3 ====================
+\newpage
+
+\thmbox{ע"מ \foreignlanguage{english}{612}}{%
+משפט: כל הזווית ההיקפיות במעגל הנשענות על אותה קשת שוות זו לזו.}
+
+\thmbox{ע"מ \foreignlanguage{english}{614}}{%
+משפט: במעגל, לזווית היקפיות במעגל שוות מתאימות קשתות שוות, ולהיפך: לקשתות שוות במעגל מתאימות זוויות היקפיות שוות.}
+
+\thmbox{ע"מ \foreignlanguage{english}{614}}{%
+משפט: במעגל, לזווית היקפיות שוות מתאימים מיתרים שווים, ולהיפך: למיתרים שווים במעגל מתאימות זווית היקפיות שוות.}
+
+\thmbox{ע"מ \foreignlanguage{english}{617}}{%
+משפט: זווית היקפית במעגל הנשענת על קוטר היא זווית ישרה, ולהיפך: אם זווית היקפית במעגל שווה ל-$90^{\circ}$, אז היא נשענת על קוטר.}
+
+\secHeading{המשיק למעגל}
+
+\defbox{ע"מ \foreignlanguage{english}{625}}{%
+הגדרה: ישר שיש לו בדיוק נקודה אחת משותפת עם המעגל נקרא \textbf{משיק} למעגל.\\
+לנקודה הזו נקרא \textbf{נקודת ההשקה}.}
+
+\thmbox{ע"מ \foreignlanguage{english}{625--626}}{%
+משפט: משיק למעגל מאונך לרדיוס העובר בנקודת ההשקה, ולהיפך: ישר המאונך לרדיוס בקצה הרדיוס שעל המעגל הוא משיק למעגל.}
+
+\thmbox{ע"מ \foreignlanguage{english}{629}}{%
+משפט: שני משיקים למעגל היוצאים מאותה נקודה שמחוץ למעגל שווים זה לזה.}
+
+\thmbox{ע"מ \foreignlanguage{english}{629}}{%
+משפט: אם מנקודה שמחוץ למעגל יוצאים שני משיקים למעגל, אז הקטע המחבר את מרכז המעגל עם הנקודה שממנה יוצאים שני המשיקים חוצה את הזווית שבין המשיקים.}
+
+\secHeading{זווית בין משיק למיתר}
+
+\thmbox{ע"מ \foreignlanguage{english}{634}}{%
+משפט: זווית בין משיק למיתר הנפגשים בנקודת ההשקה שווה לזווית ההיקפית הנשענת על הקשת שבין המשיק למיתר.}
+
+\end{document}
