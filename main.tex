@@ -44,12 +44,12 @@
     ] (box) {\begin{minipage}{\dimexpr\textwidth-17.8pt\relax}#3\end{minipage}};
     \begin{pgfinterruptboundingbox}
       \node[
-        anchor=east,
+        anchor=west,
         align=center,
         text width=1.9cm,
         font=\footnotesize\color{black!75},
         inner sep=2pt
-      ] at ([xshift=-8pt]box.west) {#2};
+      ] at ([xshift=8pt]box.east) {#2};
     \end{pgfinterruptboundingbox}
   \end{tikzpicture}\par\vspace{5pt}%
 }
